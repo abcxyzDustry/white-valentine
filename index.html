@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine - Bé Nguyễn Kiều Anh</title>
+    <!-- Font chữ dễ thương -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fff9f9 0%, #ffe7e7 40%, #ffffff 100%);
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Hiệu ứng hoa và tim nền */
+        .floating-objects {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-objects i {
+            position: absolute;
+            color: rgba(255, 200, 220, 0.5);
+            font-size: 24px;
+            animation: floatUp 8s linear infinite;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0.6;
+            }
+        }
+
+        /* Card chính */
+        .valentine-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 60px 20px 60px 20px;
+            box-shadow: 0 30px 50px rgba(255, 120, 140, 0.15),
+                        0 0 0 2px rgba(255, 255, 255, 0.8) inset,
+                        0 0 30px rgba(255, 240, 240, 0.7);
+            padding: 3rem 4rem;
+            max-width: 750px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            transition: all 0.3s ease;
+        }
+
+        .valentine-card:hover {
+            box-shadow: 0 40px 70px rgba(255, 100, 130, 0.25), 0 0 0 3px white inset;
+            transform: scale(1.01);
+        }
+
+        /* Tiêu đề chính */
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: #cc7b8b;
+            text-shadow: 3px 3px 0 #ffe1e1, 5px 5px 20px rgba(255, 200, 210, 0.6);
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+
+        .sub-title {
+            font-size: 1.7rem;
+            color: #a5556b;
+            font-weight: 300;
+            background: rgba(255, 235, 238, 0.5);
+            display: inline-block;
+            padding: 0.5rem 2rem;
+            border-radius: 50px;
+            backdrop-filter: blur(4px);
+            margin-bottom: 2rem;
+            border: 1px solid white;
+            box-shadow: 0 5px 10px rgba(255, 190, 200, 0.3);
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Tên người yêu dấu */
+        .name {
+            font-size: 3rem;
+            font-weight: 600;
+            color: #b24c63;
+            background: linear-gradient(135deg, #ffdae0, #ffeef0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px #ffb6c1;
+            margin: 0.5rem 0 1rem;
+            letter-spacing: 1px;
+        }
+
+        .name span {
+            font-size: 4rem;
+            background: linear-gradient(135deg, #ff849c, #ff5f7c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+            filter: drop-shadow(0 5px 10px #ffa5b9);
+        }
+
+        /* Lời nhắn */
+        .message {
+            font-size: 1.3rem;
+            color: #6d4c5a;
+            margin: 2rem 0 2.5rem;
+            line-height: 1.8;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 1.8rem;
+            border-radius: 40px 10px 40px 10px;
+            box-shadow: 0 10px 20px rgba(190, 120, 130, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            font-weight: 400;
+            white-space: pre-line;
+        }
+
+        .message i {
+            color: #ff819b;
+            font-size: 1.6rem;
+            margin: 0 5px;
+        }
+
+        /* Dòng chữ ký */
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #ac6a7a;
+            margin-top: 2rem;
+            border-top: 2px dashed rgba(255, 160, 180, 0.6);
+            padding-top: 1.5rem;
+            display: inline-block;
+            width: 80%;
+        }
+
+        /* Nút bấm vui */
+        .btn-love {
+            background: rgba(255, 255, 255, 0.7);
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 40px;
+            font-size: 1.2rem;
+            color: #b24c63;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 1rem 0 0.5rem;
+            backdrop-filter: blur(5px);
+            border: 1px solid white;
+            box-shadow: 0 5px 15px #ffd9e0;
+            transition: all 0.2s;
+        }
+
+        .btn-love:hover {
+            background: white;
+            box-shadow: 0 10px 25px #ffb0c0;
+            transform: translateY(-3px);
+            color: #d43f63;
+        }
+
+        .btn-love:active {
+            transform: translateY(2px);
+        }
+
+        /* Hiệu ứng trái tim nhỏ khi click */
+        .heart-burst {
+            position: fixed;
+            pointer-events: none;
+            font-size: 2rem;
+            animation: burst 1s ease-out forwards;
+            z-index: 999;
+        }
+
+        @keyframes burst {
+            0% { opacity: 1; transform: scale(0.3) translateY(0); }
+            100% { opacity: 0; transform: scale(2) translateY(-200px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .valentine-card {
+                padding: 2rem 1.5rem;
+            }
+            .title {
+                font-size: 3.2rem;
+            }
+            .name {
+                font-size: 2.2rem;
+            }
+            .name span {
+                font-size: 3rem;
+            }
+            .message {
+                font-size: 1.1rem;
+                padding: 1.2rem;
+            }
+        }
+
+        /* Hoa trang trí góc */
+        .flower-corner {
+            position: absolute;
+            font-size: 70px;
+            opacity: 0.25;
+            z-index: 0;
+        }
+
+        .corner1 { top: 10px; left: 10px; transform: rotate(-15deg); }
+        .corner2 { bottom: 10px; right: 10px; transform: rotate(170deg); }
+        .corner3 { top: 10px; right: 10px; transform: rotate(15deg); }
+        .corner4 { bottom: 10px; left: 10px; transform: rotate(-170deg); }
+    </style>
+</head>
+<body>
+    <!-- Những bông hoa và trái tim bay lơ lửng -->
+    <div class="floating-objects" id="floatingObjects"></div>
+
+    <!-- Hoa cố định góc (trang trí) -->
+    <div class="flower-corner corner1">🌼</div>
+    <div class="flower-corner corner2">🌸</div>
+    <div class="flower-corner corner3">🌺</div>
+    <div class="flower-corner corner4">🌷</div>
+
+    <!-- Nội dung chính -->
+    <main class="valentine-card">
+        <h1 class="title">Happy Valentine</h1>
+        <div class="sub-title">màu trắng tinh khôi</div>
+
+        <div class="name">
+            gửi <span>Bé Nguyễn Kiều Anh</span>
+        </div>
+
+        <div class="message">
+            <i>💌</i>  Anh muốn nói với em rằng  <i>💌</i><br><br>
+            Trong ngàn vạn bông hoa trắng,<br>
+            em vẫn là đóa hoa đẹp nhất trong lòng anh.<br>
+            Cảm ơn em đã đến và thắp sáng thế giới của anh.<br>
+            <br>
+            <strong style="color:#c1556f;">💖 Chúc bé yêu Valentine ấm áp, ngọt ngào 💖</strong>
+        </div>
+
+        <button class="btn-love" id="heartButton">Nhấn vào đây để nhận tim</button>
+        <div style="margin-top: 10px; color: #ad6d7d; font-size: 0.9rem;">(nhấn nhiều nhiều nha)</div>
+
+        <div class="signature">
+            Yêu em, <br> Anh Trai iuuu
+        </div>
+    </main>
+
+    <script>
+        (function() {
+            // --- Tạo hiệu ứng hoa và trái tim nền (floating) ---
+            const floatingContainer = document.getElementById('floatingObjects');
+            const symbols = ['🌸', '🌼', '🌷', '🌺', '🩷', '🤍', '💮', '✨', '💐', '🌿']; // chủ yếu là hoa & tim trắng/hồng nhạt
+            const numObjects = 30; // Số lượng phần tử nổi
+
+            for (let i = 0; i < numObjects; i++) {
+                const icon = document.createElement('i');
+                const randomSymbol = symbols[Math.floor(Math.random() * symbols.length)];
+                icon.innerHTML = randomSymbol;
+
+                // Random kích thước (18px - 40px)
+                const size = Math.floor(Math.random() * 25) + 18;
+                icon.style.fontSize = size + 'px';
+
+                // Vị trí ngang random
+                icon.style.left = Math.random() * 100 + '%';
+
+                // Độ trễ animation (để không cùng lúc xuất hiện)
+                icon.style.animationDelay = Math.random() * 8 + 's';
+
+                // Thời gian float (7s - 14s)
+                const duration = Math.floor(Math.random() * 8) + 8;
+                icon.style.animationDuration = duration + 's';
+
+                // Độ trong suốt
+                icon.style.opacity = 0.3 + Math.random() * 0.3;
+
+                // Màu sắc (trắng/hồng phấn)
+                const colors = ['rgba(255, 220, 230, 0.8)', 'rgba(255, 240, 240, 0.9)', 'rgba(255, 200, 210, 0.7)', 'rgba(255, 255, 255, 0.8)'];
+                icon.style.color = colors[Math.floor(Math.random() * colors.length)];
+                
+                floatingContainer.appendChild(icon);
+            }
+
+            // --- Hiệu ứng trái tim khi click nút ---
+            const button = document.getElementById('heartButton');
+            button.addEventListener('click', function(e) {
+                // Tạo 10 trái tim bay từ nút
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        createHeartBurst(e.clientX, e.clientY);
+                    }, i * 30); // xuất hiện dần
+                }
+
+                // Hover effect nhẹ
+                button.style.backgroundColor = '#ffe7ed';
+                setTimeout(() => {
+                    button.style.backgroundColor = '';
+                }, 150);
+            });
+
+            function createHeartBurst(x, y) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-burst';
+                // Random icon: tim hoặc hoa trắng
+                const icons = ['❤️', '🧡', '💛', '🤍', '🩷', '💖', '🌸', '🌼', '🌷'];
+                heart.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+                
+                // Vị trí xuất phát (gần vị trí click hoặc giữa màn hình nếu không có tọa độ)
+                if (x && y) {
+                    heart.style.left = x + 'px';
+                    heart.style.top = y + 'px';
+                } else {
+                    // fallback: từ vị trí nút
+                    const rect = button.getBoundingClientRect();
+                    heart.style.left = rect.left + rect.width/2 + 'px';
+                    heart.style.top = rect.top + rect.height/2 + 'px';
+                }
+
+                // Random hướng bay
+                const angle = Math.random() * 2 * Math.PI;
+                const distance = 150 + Math.random() * 150;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance - 100; // bay lên là chính
+
+                heart.style.transform = `translate(${tx}px, ${ty}px) scale(1.5)`;
+                heart.style.transition = 'transform 1s ease-out, opacity 1s';
+                
+                document.body.appendChild(heart);
+
+                // Xóa sau 1s
+                setTimeout(() => {
+                    heart.remove();
+                }, 1000);
+            }
+
+            // Tạo thêm vài trái tim ở vị trí ngẫu nhiên khi rê chuột (optional) - thêm chút sinh động
+            document.addEventListener('mousemove', function(e) {
+                // Hạn chế gọi nhiều (dùng throttle đơn giản)
+                if (Math.random() < 0.02) { // ~2% mỗi lần di chuột tạo 1 object nhỏ
+                    const miniHeart = document.createElement('div');
+                    miniHeart.className = 'heart-burst';
+                    miniHeart.innerHTML = ['✨', '🩵', '🤍', '🌸'][Math.floor(Math.random() * 4)];
+                    miniHeart.style.left = e.clientX + 'px';
+                    miniHeart.style.top = e.clientY + 'px';
+                    miniHeart.style.fontSize = '1.2rem';
+                    miniHeart.style.animation = 'burst 1.2s ease-out forwards';
+                    document.body.appendChild(miniHeart);
+                    setTimeout(() => miniHeart.remove(), 1200);
+                }
+            });
+
+            // Đảm bảo floating object không che nội dung chính
+            // (đã set pointer-events: none)
+        })();
+    </script>
+
+    <!-- Thêm một chút giai điệu ? Không, nhưng có thể thêm dòng chúc ẩn -->
+    <div style="display: none;">Iu bé Kiều Anh nhất trên đời!</div>
+</body>
+</html>
